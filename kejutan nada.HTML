@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kejutan Kecil Untuk Kamu 💗</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Fredoka & Quicksand untuk kesan kawaii & mudah dibaca -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Konfigurasi Font & Tema Dasar */
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: #fff0f5;
+      background-image: 
+        radial-gradient(#ffb6c1 2px, transparent 2px),
+        radial-gradient(#ffc0cb 2px, #fff5f8 2px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+      overflow-x: hidden;
+      min-height: 100vh;
+      user-select: none;
+    }
+
+    h1, h2, .font-cute {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Bingkai Card Estetik dengan Aksen Renda / Garis Putus-putus */
+    .kawaii-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border: 4px solid #ff9ebb;
+      box-shadow: 
+        0 14px 35px rgba(255, 105, 150, 0.22),
+        0 0 0 8px #ffe4ec;
+      position: relative;
+    }
+
+    .kawaii-card::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 2px dashed #ffb6c1;
+      border-radius: 1.5rem;
+      pointer-events: none;
+    }
+
+    /* Animasi Mengambang & Goyang Lucu untuk Stiker */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+
+    @keyframes bounceGentle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(6deg); }
+    }
+
+    @keyframes sparklePulse {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    @keyframes cardPopIn {
+      0% { opacity: 0; transform: translateY(18px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes floatUpHeart {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(0.8) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-140px) scale(1.4) rotate(20deg);
+      }
+    }
+
+    .animate-float { animation: floatSlow 3.6s ease-in-out infinite; }
+    .animate-float-delay { animation: floatSlow 4.2s ease-in-out 1.2s infinite; }
+    .animate-wiggle { animation: wiggle 2.8s ease-in-out infinite; }
+    .animate-sparkle { animation: sparklePulse 2.2s ease-in-out infinite; }
+    .animate-card-enter { animation: cardPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Efek Tombol 3D Cute */
+    .btn-cute {
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .btn-cute:hover {
+      transform: translateY(-3px) scale(1.03);
+    }
+    .btn-cute:active {
+      transform: translateY(2px) scale(0.97);
+    }
+
+    /* Partikel Hati Melayang Saat Klik */
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      animation: floatUpHeart 1.3s ease-out forwards;
+    }
+
+    /* Layar Mati Total Saat Klik Tombol Merah */
+    .dead-screen {
+      background-color: #09090b !important;
+      background-image: none !important;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6 relative">
+
+  <!-- Dekorasi Stiker Latar Belakang Melayang -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <!-- Stiker Awan Pink Kiri Atas -->
+    <svg class="w-24 h-16 sm:w-32 sm:h-20 absolute top-5 left-4 sm:left-10 text-pink-200 animate-float opacity-85" viewBox="0 0 120 75" fill="currentColor">
+      <path d="M30 65h62c13 0 23-10 23-22 0-11-8-20-19-22C92 9 80 2 66 2 50 2 37 13 35 28c-11 1-20 10-20 21 0 9 7 16 15 16z"/>
+    </svg>
+
+    <!-- Stiker Bintang & Sparkle Kanan Atas -->
+    <svg class="w-12 h-12 sm:w-16 sm:h-16 absolute top-8 right-6 sm:right-14 text-pink-400 animate-sparkle" viewBox="0 0 64 64" fill="currentColor">
+      <path d="M32 2l6.5 21.5L60 30l-21.5 6.5L32 58l-6.5-21.5L4 30l21.5-6.5z"/>
+    </svg>
+
+    <!-- Stiker Amplop Cinta Kiri Bawah -->
+    <svg class="w-16 h-16 sm:w-20 sm:h-20 absolute bottom-6 left-5 sm:left-14 animate-wiggle opacity-90" viewBox="0 0 80 80">
+      <rect x="10" y="20" width="60" height="42" rx="10" fill="#ffd1dc" stroke="#ff7aa2" stroke-width="3"/>
+      <path d="M12 23l28 22 28-22" fill="none" stroke="#ff7aa2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M40 34c-3-4-9-4-11 0-2 4 2 9 11 15 9-6 13-11 11-15-2-4-8-4-11 0z" fill="#ff4d88"/>
+    </svg>
+
+    <!-- Stiker Kelinci Kawaii Kanan Bawah -->
+    <svg class="w-20 h-24 sm:w-24 sm:h-28 absolute bottom-4 right-4 sm:right-12 animate-float-delay opacity-95" viewBox="0 0 100 120">
+      <!-- Telinga -->
+      <ellipse cx="36" cy="30" rx="9" ry="24" fill="#ffffff" stroke="#ff8fab" stroke-width="3"/>
+      <ellipse cx="36" cy="30" rx="4" ry="16" fill="#ffc2d1"/>
+      <ellipse cx="64" cy="30" rx="9" ry="24" fill="#ffffff" stroke="#ff8fab" stroke-width="3"/>
+      <ellipse cx="64" cy="30" rx="4" ry="16" fill="#ffc2d1"/>
+      <!-- Kepala -->
+      <ellipse cx="50" cy="72" rx="32" ry="27" fill="#ffffff" stroke="#ff8fab" stroke-width="3"/>
+      <!-- Mata & Pipi -->
+      <circle cx="38" cy="68" r="3.5" fill="#4a2c36"/>
+      <circle cx="62" cy="68" r="3.5" fill="#4a2c36"/>
+      <ellipse cx="31" cy="75" rx="5" ry="3" fill="#ff9ebb"/>
+      <ellipse cx="69" cy="75" rx="5" ry="3" fill="#ff9ebb"/>
+      <!-- Mulut -->
+      <path d="M46 75q4 4 8 0" fill="none" stroke="#4a2c36" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Hati Kecil -->
+      <path d="M50 93c-2-3-6-3-7 0-1 3 1 6 7 10 6-3 8-7 7-10-1-3-5-3-7 0z" fill="#ff4d88"/>
+    </svg>
+  </div>
+
+  <!-- Container Utama Aplikasi -->
+  <main id="appContainer" class="w-full max-w-md z-10 my-auto">
+    
+    <!-- Kartu Utama -->
+    <div id="mainCard" class="kawaii-card rounded-[2rem] p-6 sm:p-8 text-center animate-card-enter">
+      
+      <!-- Pita Lucu di Bagian Atas Tengah Kartu -->
+      <div class="flex justify-center -mt-12 sm:-mt-14 mb-2">
+        <svg class="w-24 h-14 drop-shadow-sm animate-wiggle" viewBox="0 0 120 70">
+          <!-- Sayap Pita Kiri -->
+          <path d="M55 35 C30 10, 10 15, 15 35 C10 55, 30 60, 55 35 Z" fill="#ff7aa2" stroke="#ffffff" stroke-width="3"/>
+          <!-- Sayap Pita Kanan -->
+          <path d="M65 35 C90 10, 110 15, 105 35 C110 55, 90 60, 65 35 Z" fill="#ff7aa2" stroke="#ffffff" stroke-width="3"/>
+          <!-- Simpul Tengah -->
+          <rect x="49" y="25" width="22" height="20" rx="8" fill="#ff4d88" stroke="#ffffff" stroke-width="3"/>
+        </svg>
+      </div>
+
+      <!-- Indikator Progress Dot Lucu -->
+      <div id="progressDots" class="flex items-center justify-center gap-2 mb-4">
+        <span class="dot w-3 h-3 rounded-full bg-pink-500 transition-all duration-300"></span>
+        <span class="dot w-2.5 h-2.5 rounded-full bg-pink-200 transition-all duration-300"></span>
+        <span class="dot w-2.5 h-2.5 rounded-full bg-pink-200 transition-all duration-300"></span>
+        <span class="dot w-2.5 h-2.5 rounded-full bg-pink-200 transition-all duration-300"></span>
+        <span class="dot w-2.5 h-2.5 rounded-full bg-pink-200 transition-all duration-300"></span>
+      </div>
+
+      <!-- Area Stiker Utama Dinamis Per Step -->
+      <div id="stickerBox" class="flex justify-center items-center my-3 min-h-[125px]">
+        <!-- Diisi otomatis oleh JavaScript sesuai step -->
+      </div>
+
+      <!-- Badge Kecil Aksen Pink -->
+      <div class="inline-flex items-center gap-1.5 bg-pink-100/90 border border-pink-200 text-pink-600 text-xs font-bold px-3.5 py-1 rounded-full mb-4 shadow-sm">
+        <span>✨</span>
+        <span id="stepTag">Spesial Buat Kamu</span>
+        <span>💗</span>
+      </div>
+
+      <!-- Kotak Teks Pesan Utama -->
+      <div class="bg-gradient-to-b from-pink-50/90 to-white border-2 border-pink-100 rounded-2xl p-5 sm:p-6 mb-6 shadow-inner">
+        <p id="messageText" class="text-gray-700 font-bold text-base sm:text-lg leading-relaxed tracking-wide">
+          <!-- Teks pesan muncul di sini -->
+        </p>
+      </div>
+
+      <!-- Area Tombol Interaktif -->
+      <div id="buttonGroup" class="flex flex-wrap items-center justify-center gap-4">
+        <!-- Tombol akan dirender sesuai step -->
+      </div>
+
+      <!-- Pesan Akhir Setelah Klik Tombol Terakhir -->
+      <div id="finalCelebration" class="hidden mt-4 p-4 rounded-2xl bg-pink-100/80 border-2 border-pink-300 animate-card-enter">
+        <p class="font-cute text-pink-600 text-lg sm:text-xl font-bold">
+          Yay! Love youuu selamanya 💗✨
+        </p>
+        <p class="text-xs sm:text-sm text-pink-500 font-semibold mt-1">
+          Makasih udah buka sampai akhir ya kesayangan 🥰
+        </p>
+      </div>
+
+      <!-- Stiker Sudut Bawah Kartu -->
+      <div class="flex justify-between items-center mt-5 px-2 opacity-85">
+        <span class="text-pink-300 text-sm">🌸 ･ﾟ✧</span>
+        <span class="text-xs font-bold text-pink-400 tracking-wider">FOR MY FAVORITE PERSON</span>
+        <span class="text-pink-300 text-sm">✧ﾟ･ 🌸</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Canvas Confetti Hati untuk Step Terakhir -->
+  <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <script>
+    /**
+     * Koleksi Ilustrasi Stiker Kawaii SVG Mandiri (Tanpa Link Eksternal)
+     */
+    const stickers = {
+      // Step 1: Kucing Putih Lucu Pegang Hati Pink
+      catHeart: `
+        <svg class="w-32 h-32 animate-float" viewBox="0 0 140 140">
+          <!-- Telinga Kucing -->
+          <polygon points="35,55 28,22 60,40" fill="#ffffff" stroke="#ff8fab" stroke-width="3.5" stroke-linejoin="round"/>
+          <polygon points="38,50 34,30 53,41" fill="#ffc2d1"/>
+          <polygon points="105,55 112,22 80,40" fill="#ffffff" stroke="#ff8fab" stroke-width="3.5" stroke-linejoin="round"/>
+          <polygon points="102,50 106,30 87,41" fill="#ffc2d1"/>
+          <!-- Kepala Kucing -->
+          <ellipse cx="70" cy="75" rx="44" ry="37" fill="#ffffff" stroke="#ff8fab" stroke-width="3.5"/>
+          <!-- Mata Berbinar -->
+          <circle cx="53" cy="70" r="5" fill="#4a2c36"/>
+          <circle cx="51.5" cy="68.5" r="1.8" fill="#ffffff"/>
+          <circle cx="87" cy="70" r="5" fill="#4a2c36"/>
+          <circle cx="85.5" cy="68.5" r="1.8" fill="#ffffff"/>
+          <!-- Pipi Merona -->
+          <ellipse cx="43" cy="80" rx="7" ry="4" fill="#ffb3c6"/>
+          <ellipse cx="97" cy="80" rx="7" ry="4" fill="#ffb3c6"/>
+          <!-- Mulut Imut -->
+          <path d="M64 79 Q67 83 70 79 Q73 83 76 79" fill="none" stroke="#4a2c36" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Hati Besar di Depan -->
+          <path d="M70 96 C62 86, 48 88, 48 100 C48 111, 70 124, 70 124 C70 124, 92 111, 92 100 C92 88, 78 86, 70 96 Z" fill="#ff4d88" stroke="#ffffff" stroke-width="2.5"/>
+          <!-- Sparkles -->
+          <path d="M22 65 L25 71 L31 74 L25 77 L22 83 L19 77 L13 74 L19 71 Z" fill="#ff8fab"/>
+          <path d="M118 55 L120 60 L125 62 L120 64 L118 69 L116 64 L111 62 L116 60 Z" fill="#ff8fab"/>
+        </svg>
+      `,
+      // Step 2: Beruang Pastel & Surat Cinta
+      bearLove: `
+        <svg class="w-32 h-32 animate-float" viewBox="0 0 140 140">
+          <!-- Telinga Beruang -->
+          <circle cx="38" cy="40" r="15" fill="#ffe5ec" stroke="#ff8fab" stroke-width="3.5"/>
+          <circle cx="38" cy="40" r="8" fill="#ffb3c6"/>
+          <circle cx="102" cy="40" r="15" fill="#ffe5ec" stroke="#ff8fab" stroke-width="3.5"/>
+          <circle cx="102" cy="40" r="8" fill="#ffb3c6"/>
+          <!-- Kepala Beruang -->
+          <ellipse cx="70" cy="72" rx="42" ry="36" fill="#fff0f3" stroke="#ff8fab" stroke-width="3.5"/>
+          <!-- Area Moncong -->
+          <ellipse cx="70" cy="80" rx="15" ry="11" fill="#ffffff"/>
+          <ellipse cx="70" cy="76" rx="4.5" ry="3" fill="#ff5c8a"/>
+          <path d="M65 83 Q70 88 75 83" fill="none" stroke="#4a2c36" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Mata Senyum -->
+          <path d="M47 67 Q52 61 57 67" fill="none" stroke="#4a2c36" stroke-width="3" stroke-linecap="round"/>
+          <path d="M83 67 Q88 61 93 67" fill="none" stroke="#4a2c36" stroke-width="3" stroke-linecap="round"/>
+          <!-- Pipi -->
+          <ellipse cx="42" cy="76" rx="6.5" ry="3.8" fill="#ffb3c6"/>
+          <ellipse cx="98" cy="76" rx="6.5" ry="3.8" fill="#ffb3c6"/>
+          <!-- Amplop Kecil di Bawah -->
+          <rect x="46" y="96" width="48" height="30" rx="6" fill="#ff8fab" stroke="#ffffff" stroke-width="2.5"/>
+          <path d="M48 98 L70 113 L92 98" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      `,
+      // Step 3: Kelinci Minta Maaf (Puppy Eyes & Telinga Turun Satu)
+      bunnySorry: `
+        <svg class="w-32 h-32 animate-wiggle" viewBox="0 0 140 140">
+          <!-- Telinga Kiri Tegak -->
+          <ellipse cx="52" cy="34" rx="10" ry="26" fill="#ffffff" stroke="#ff8fab" stroke-width="3.5"/>
+          <ellipse cx="52" cy="34" rx="5" ry="17" fill="#ffc2d1"/>
+          <!-- Telinga Kanan Menekuk Lucu -->
+          <path d="M82 52 C85 22, 112 24, 108 48 C105 58, 92 56, 86 54 Z" fill="#ffffff" stroke="#ff8fab" stroke-width="3.5"/>
+          <!-- Kepala -->
+          <ellipse cx="70" cy="78" rx="40" ry="34" fill="#ffffff" stroke="#ff8fab" stroke-width="3.5"/>
+          <!-- Mata Memelas Imut -->
+          <circle cx="54" cy="74" r="5.5" fill="#4a2c36"/>
+          <circle cx="52" cy="72" r="2.2" fill="#ffffff"/>
+          <circle cx="56" cy="76" r="1.2" fill="#ffffff"/>
+          <circle cx="86" cy="74" r="5.5" fill="#4a2c36"/>
+          <circle cx="84" cy="72" r="2.2" fill="#ffffff"/>
+          <circle cx="88" cy="76" r="1.2" fill="#ffffff"/>
+          <!-- Alis Sedih Lucu -->
+          <path d="M46 65 L58 62" stroke="#ff7aa2" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M94 65 L82 62" stroke="#ff7aa2" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Pipi & Mulut -->
+          <ellipse cx="43" cy="83" rx="6.5" ry="3.8" fill="#ffb3c6"/>
+          <ellipse cx="97" cy="83" rx="6.5" ry="3.8" fill="#ffb3c6"/>
+          <ellipse cx="70" cy="84" rx="4" ry="3" fill="#ff8fab"/>
+          <!-- Tangan Menyatu -->
+          <ellipse cx="63" cy="108" rx="9" ry="7" fill="#ffffff" stroke="#ff8fab" stroke-width="3"/>
+          <ellipse cx="77" cy="108" rx="9" ry="7" fill="#ffffff" stroke="#ff8fab" stroke-width="3"/>
+        </svg>
+      `,
+      // Step 4: Pelukan Hangat Dua Karakter Chibi
+      hugChibi: `
+        <svg class="w-36 h-32 animate-float" viewBox="0 0 160 140">
+          <!-- Hati Besar di Belakang -->
+          <path d="M80 35 C65 16, 36 20, 36 44 C36 66, 80 92, 80 92 C80 92, 124 66, 124 44 C124 20, 95 16, 80 35 Z" fill="#ffd6e0"/>
+          <!-- Karakter Kiri (Pink) -->
+          <circle cx="58" cy="82" r="28" fill="#ffe5ec" stroke="#ff7aa2" stroke-width="3.5"/>
+          <path d="M48 79 Q53 74 58 79" fill="none" stroke="#4a2c36" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="46" cy="86" rx="5" ry="3" fill="#ff8fab"/>
+          <!-- Karakter Kanan (Putih) -->
+          <circle cx="102" cy="82" r="28" fill="#ffffff" stroke="#ff7aa2" stroke-width="3.5"/>
+          <path d="M102 79 Q107 74 112 79" fill="none" stroke="#4a2c36" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="114" cy="86" rx="5" ry="3" fill="#ff8fab"/>
+          <!-- Hati Kecil Melayang di Atas -->
+          <path d="M80 24 C76 19, 69 20, 69 26 C69 31, 80 38, 80 38 C80 38, 91 31, 91 26 C91 20, 84 19, 80 24 Z" fill="#ff4d88"/>
+        </svg>
+      `,
+      // Step 5: Buket Bunga & Mahkota Cinta Penutup
+      bouquetLove: `
+        <svg class="w-36 h-32 animate-float" viewBox="0 0 160 140">
+          <!-- Kertas Buket Pink -->
+          <polygon points="45,62 115,62 80,128" fill="#ffb3c6" stroke="#ff5c8a" stroke-width="3.5" stroke-linejoin="round"/>
+          <polygon points="55,62 105,62 80,128" fill="#ffe5ec"/>
+          <!-- Bunga-bunga Lucu -->
+          <circle cx="62" cy="52" r="14" fill="#ff7aa2" stroke="#ffffff" stroke-width="2.5"/>
+          <circle cx="62" cy="52" r="5" fill="#fff0f3"/>
+          <circle cx="98" cy="52" r="14" fill="#ff7aa2" stroke="#ffffff" stroke-width="2.5"/>
+          <circle cx="98" cy="52" r="5" fill="#fff0f3"/>
+          <circle cx="80" cy="42" r="16" fill="#ff4d88" stroke="#ffffff" stroke-width="2.5"/>
+          <circle cx="80" cy="42" r="6" fill="#ffe5ec"/>
+          <!-- Pita Buket -->
+          <path d="M80 94 C68 84, 58 88, 62 96 C58 104, 68 106, 80 94 Z" fill="#ff4d88"/>
+          <path d="M80 94 C92 84, 102 88, 98 96 C102 104, 92 106, 80 94 Z" fill="#ff4d88"/>
+          <circle cx="80" cy="94" r="4.5" fill="#ffffff"/>
+          <!-- Sparkles -->
+          <path d="M32 42 L35 48 L41 51 L35 54 L32 60 L29 54 L23 51 L29 48 Z" fill="#ff5c8a"/>
+          <path d="M128 38 L131 44 L137 47 L131 50 L128 56 L125 50 L119 47 L125 44 Z" fill="#ff5c8a"/>
+        </svg>
+      `
+    };
+
+    /**
+     * Data Alur Step-by-Step dengan Teks Persis Sesuai Permintaan
+     */
+    const steps = [
+      {
+        tag: "Hai Kesayangan 💗",
+        sticker: stickers.catHeart,
+        text: "hayyy sayangg nyaaa akuuuuuuu cintanyaa akuuuu,aku pengen bilangg terima kasih udah ada di hidup akuu dan udah nemeninn akuuu",
+        buttons: [
+          {
+            label: "iya",
+            type: "green",
+            action: () => nextStep()
+          },
+          {
+            label: "nggak",
+            type: "red",
+            action: () => killPage()
+          }
+        ]
+      },
+      {
+        tag: "Tentang Kamu 🌸",
+        sticker: stickers.bearLove,
+        text: "dari banyak nya perempuann yang pernah aku temuinn kamu adalah satu satunya perempuan yang bikin aku ngerasa seneng tiap chattan ama kamu,walau kita kepisah jarak itu nggak ngurangin rasa sayang aku ke kamu",
+        buttons: [
+          {
+            label: "lanjut",
+            type: "pink",
+            action: () => nextStep()
+          }
+        ]
+      },
+      {
+        tag: "Maaf Ya Sayang 🥺",
+        sticker: stickers.bunnySorry,
+        text: "dan aku mauu mintaa maaf ya kalo kadang sifat aku bikin kamu jadi sedih,kesel,ngambek dan minta maaf tadi malem akuu bikin kamu keinget trauma kamu ya itu ditinggalin",
+        buttons: [
+          {
+            label: "lanjut",
+            type: "pink",
+            action: () => nextStep()
+          }
+        ]
+      },
+      {
+        tag: "Jangan Takut Lagi 🫂",
+        sticker: stickers.hugChibi,
+        text: "tapi asal kamuu tauu aku ngga mauuu dan ngga akan pernah ngelepasin kamu kecuali emang kamu yang mintaaa,pokoknya kamu jangan overthingking maupun insecure yaaa aku bakal selalu ada buat kamu mau susah atau pun senang",
+        buttons: [
+          {
+            label: "lanjut",
+            type: "pink",
+            action: () => nextStep()
+          }
+        ]
+      },
+      {
+        tag: "My Wifeee 💐",
+        sticker: stickers.bouquetLove,
+        text: "okeyyyy makasihhh yaa sayangg udah nyempetin waktu buat bukaa ini maaf kalo kejutannyaa nggak terlalu kejutann heheeee thankkk youuuuuu my wifeee jangan pernah bosen sama akuuuu yaaa",
+        buttons: [
+          {
+            label: "iya",
+            type: "pinkFinal",
+            action: (btnEl) => finishSurprise(btnEl)
+          }
+        ]
+      }
+    ];
+
+    let currentStep = 0;
+
+    const mainCard = document.getElementById("mainCard");
+    const stickerBox = document.getElementById("stickerBox");
+    const stepTag = document.getElementById("stepTag");
+    const messageText = document.getElementById("messageText");
+    const buttonGroup = document.getElementById("buttonGroup");
+    const progressDots = document.querySelectorAll("#progressDots .dot");
+    const finalCelebration = document.getElementById("finalCelebration");
+
+    /**
+     * Memunculkan efek hati melayang saat tombol diklik
+     */
+    function spawnFloatingHearts(count = 6) {
+      const icons = ["💗", "💖", "🤍", "🌸", "✨", "💕"];
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement("div");
+        heart.className = "floating-heart text-2xl";
+        heart.textContent = icons[Math.floor(Math.random() * icons.length)];
+        heart.style.left = (20 + Math.random() * 60) + "vw";
+        heart.style.top = (45 + Math.random() * 35) + "vh";
+        heart.style.animationDuration = (1 + Math.random() * 0.6) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1600);
+      }
+    }
+
+    /**
+     * Render tampilan berdasarkan index step saat ini
+     */
+    function renderStep(index) {
+      const data = steps[index];
+
+      // Reset animasi masuk kartu agar terasa mulus tiap pindah step
+      mainCard.classList.remove("animate-card-enter");
+      void mainCard.offsetWidth; // trigger reflow
+      mainCard.classList.add("animate-card-enter");
+
+      // Update progress dots
+      progressDots.forEach((dot, idx) => {
+        if (idx === index) {
+          dot.className = "dot w-6 h-3 rounded-full bg-pink-500 transition-all duration-300";
+        } else if (idx < index) {
+          dot.className = "dot w-3 h-3 rounded-full bg-pink-400 transition-all duration-300";
+        } else {
+          dot.className = "dot w-2.5 h-2.5 rounded-full bg-pink-200 transition-all duration-300";
+        }
+      });
+
+      // Isi konten step
+      stepTag.textContent = data.tag;
+      stickerBox.innerHTML = data.sticker;
+      messageText.textContent = data.text;
+      buttonGroup.innerHTML = "";
+
+      // Buat tombol sesuai konfigurasi step
+      data.buttons.forEach((btn) => {
+        const button = document.createElement("button");
+        button.textContent = btn.label;
+
+        if (btn.type === "green") {
+          button.className =
+            "btn-cute font-cute bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-lg px-9 py-3.5 rounded-full shadow-lg shadow-emerald-200 border-b-4 border-emerald-700 cursor-pointer";
+        } else if (btn.type === "red") {
+          button.className =
+            "btn-cute font-cute bg-rose-500 hover:bg-rose-600 text-white font-bold text-lg px-9 py-3.5 rounded-full shadow-lg shadow-rose-200 border-b-4 border-rose-700 cursor-pointer";
+        } else if (btn.type === "pinkFinal") {
+          button.className =
+            "btn-cute font-cute bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold text-lg px-12 py-3.5 rounded-full shadow-lg shadow-pink-300 border-b-4 border-rose-700 cursor-pointer";
+        } else {
+          button.className =
+            "btn-cute font-cute bg-pink-500 hover:bg-pink-600 text-white font-bold text-lg px-10 py-3.5 rounded-full shadow-lg shadow-pink-200 border-b-4 border-pink-700 cursor-pointer";
+        }
+
+        button.addEventListener("click", () => btn.action(button));
+        buttonGroup.appendChild(button);
+      });
+    }
+
+    /**
+     * Pindah ke step berikutnya dengan animasi hati
+     */
+    function nextStep() {
+      spawnFloatingHearts(7);
+      if (currentStep < steps.length - 1) {
+        currentStep++;
+        renderStep(currentStep);
+      }
+    }
+
+    /**
+     * Fungsi saat tombol merah "nggak" diklik:
+     * Mencoba menutup tab window.close(), dan jika diblokir browser modern,
+     * langsung mematikan/mengunci seluruh layar menjadi gelap tanpa jalan kembali.
+     */
+    function killPage() {
+      try {
+        window.open("", "_self");
+        window.close();
+      } catch (e) {
+        // Abaikan jika browser memblokir window.close()
+      }
+
+      // Matikan tampilan sepenuhnya sebagai fallback instan
+      document.body.className = "dead-screen flex items-center justify-center min-h-screen p-6 text-center";
+      document.body.innerHTML = `
+        <div class="max-w-xs mx-auto select-none">
+          <div class="text-5xl mb-4">💔</div>
+          <p class="font-cute text-zinc-300 text-xl font-bold mb-2">
+            Halaman ditutup
+          </p>
+          <p class="text-zinc-500 text-sm font-semibold">
+            Kamu nggak bisa lanjut 💔
+          </p>
+        </div>
+      `;
+    }
+
+    /**
+     * Selebrasi akhir saat tombol "iya" di step terakhir diklik
+     */
+    function finishSurprise(btnEl) {
+      spawnFloatingHearts(14);
+      startHeartConfetti();
+      btnEl.textContent = "Iya Sayang 💗";
+      btnEl.classList.add("scale-105");
+      finalCelebration.classList.remove("hidden");
+    }
+
+    /**
+     * Sistem Confetti Hati & Pastel untuk Penutup
+     */
+    function startHeartConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      const colors = ["#ff4d88", "#ff8fab", "#ffb3c6", "#ffccd5", "#fb6f92", "#ffffff"];
+      const particles = Array.from({ length: 75 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height * 0.6,
+        size: 8 + Math.random() * 10,
+        speedY: 2 + Math.random() * 3.5,
+        speedX: (Math.random() - 0.5) * 2.5,
+        rotation: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.08,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      function drawHeart(x, y, size, color, rotation) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rotation);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const topCurveHeight = size * 0.3;
+        ctx.moveTo(0, topCurveHeight);
+        ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+        ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.3, 0, size);
+        ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.3, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+        ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      let frames = 0;
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(frames * 0.04) * 0.6;
+          p.rotation += p.rotSpeed;
+
+          if (p.y > canvas.height + 20 && frames < 240) {
+            p.y = -20;
+            p.x = Math.random() * canvas.width;
+          }
+          drawHeart(p.x, p.y, p.size, p.color, p.rotation);
+        });
+
+        frames++;
+        if (frames < 360) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      animateConfetti();
+    }
+
+    // Jalankan step pertama saat halaman dimuat
+    window.addEventListener("DOMContentLoaded", () => {
+      renderStep(0);
+    });
+  </script>
+</body>
+</html>
